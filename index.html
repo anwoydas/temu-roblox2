@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearth — find your people</title>
+<meta name="description" content="Hearth: profiles, friends, and chat for people who build things together.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">Hearth</div>
+    <p class="auth-tag">Your people. Your projects. One place.</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab is-active" data-form="signin" type="button">Sign in</button>
+      <button class="auth-tab" data-form="signup" type="button">Create account</button>
+    </div>
+
+    <form id="signinForm" class="auth-form is-active" novalidate>
+      <label>Email
+        <input type="email" id="signinEmail" required autocomplete="email">
+      </label>
+      <label>Password
+        <input type="password" id="signinPassword" required autocomplete="current-password">
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+      <p class="auth-error" id="signinError"></p>
+    </form>
+
+    <form id="signupForm" class="auth-form" novalidate>
+      <label>Username
+        <input type="text" id="signupUsername" required pattern="[a-zA-Z0-9_]{3,20}" title="3–20 letters, numbers, or underscores" autocomplete="username">
+      </label>
+      <label>Email
+        <input type="email" id="signupEmail" required autocomplete="email">
+      </label>
+      <label>Password
+        <input type="password" id="signupPassword" required minlength="6" autocomplete="new-password">
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Create account</button>
+      <p class="auth-error" id="signupError"></p>
+    </form>
+
+    <p class="auth-fine">This is a starter template — swap in real Terms of Service &amp; Community Guidelines before letting people sign up for real.</p>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="appShell" class="app-shell" hidden>
+  <header class="app-nav">
+    <div class="app-logo">Hearth</div>
+    <nav class="app-tabs">
+      <button class="app-tab is-active" data-tab="friends" type="button">Friends</button>
+      <button class="app-tab" data-tab="chat" type="button">Chat</button>
+      <button class="app-tab" data-tab="create" type="button">Create</button>
+      <button class="app-tab" data-tab="profile" type="button">Profile</button>
+    </nav>
+    <div class="app-user">
+      <span class="avatar-badge" id="navAvatar"></span>
+      <button id="signOutBtn" class="btn btn-ghost btn-sm" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- FRIENDS TAB -->
+    <section id="tab-friends" class="tab-panel is-active">
+      <div class="panel-col">
+        <h2>Find people</h2>
+        <div class="search-row">
+          <input type="text" id="searchInput" placeholder="Search by username">
+          <button id="searchBtn" class="btn btn-primary" type="button">Search</button>
+        </div>
+        <ul id="searchResults" class="user-list"></ul>
+      </div>
+      <div class="panel-col">
+        <h2>Requests</h2>
+        <ul id="requestList" class="user-list">
+          <li class="empty-note">No pending requests</li>
+        </ul>
+      </div>
+      <div class="panel-col">
+        <h2>Your friends</h2>
+        <ul id="friendList" class="user-list">
+          <li class="empty-note">No friends yet — search above to find people</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHAT TAB -->
+    <section id="tab-chat" class="tab-panel">
+      <div class="chat-layout">
+        <aside class="chat-sidebar">
+          <h2>Conversations</h2>
+          <ul id="chatFriendList" class="user-list">
+            <li class="empty-note">Add friends first to start chatting</li>
+          </ul>
+        </aside>
+        <div class="chat-main">
+          <div id="chatEmpty" class="chat-empty">Pick a friend on the left to start chatting.</div>
+          <div id="chatWindow" class="chat-window" hidden>
+            <div class="chat-header">
+              <span id="chatWithName"></span>
+              <button id="reportBtn" class="btn btn-ghost btn-sm" type="button">Report</button>
+            </div>
+            <div id="chatMessages" class="chat-messages"></div>
+            <form id="chatForm" class="chat-input-row" novalidate>
+              <input type="text" id="chatInput" placeholder="Type a message" autocomplete="off">
+              <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATE TAB -->
+    <section id="tab-create" class="tab-panel">
+      <div class="subnav">
+        <button class="sub-tab is-active" data-sub="mygames" type="button">My games</button>
+        <button class="sub-tab" data-sub="browse" type="button">Browse</button>
+      </div>
+
+      <!-- My games -->
+      <div id="sub-mygames" class="sub-panel is-active">
+        <div class="create-toolbar">
+          <button id="newGameBtn" class="btn btn-primary" type="button">+ New game</button>
+        </div>
+        <ul id="myGamesList" class="game-grid">
+          <li class="empty-note">No games yet — click "New game" to start one</li>
+        </ul>
+      </div>
+
+      <!-- Browse -->
+      <div id="sub-browse" class="sub-panel">
+        <p class="section-note">Public games from everyone on Hearth.</p>
+        <ul id="browseGamesList" class="game-grid">
+          <li class="empty-note">No public games yet</li>
+        </ul>
+      </div>
+
+      <!-- Editor -->
+      <div id="sub-editor" class="sub-panel">
+        <button id="backToMyGamesBtn" class="btn btn-ghost btn-sm" type="button">← Back to my games</button>
+        <div class="editor-toolbar">
+          <input type="text" id="gameTitleInput" placeholder="Untitled game" maxlength="60">
+          <label class="publish-toggle">
+            <input type="checkbox" id="gamePublicToggle">
+            Published (visible to everyone)
+          </label>
+          <button id="saveGameBtn" class="btn btn-primary btn-sm" type="button">Save</button>
+          <button id="deleteGameBtn" class="btn btn-ghost btn-sm" type="button" hidden>Delete</button>
+          <span id="editorStatus" class="save-note"></span>
+        </div>
+        <p class="editor-hint">Write a full HTML page — including &lt;style&gt; and &lt;script&gt; tags. It runs sandboxed in the preview on the right, so it can't see your Hearth account, cookies, or other players' data.</p>
+        <div class="editor-split">
+          <textarea id="gameCodeInput" class="code-editor" spellcheck="false" maxlength="50000"></textarea>
+          <iframe id="editorPreview" class="game-frame" sandbox="allow-scripts allow-pointer-lock" referrerpolicy="no-referrer" title="Game preview"></iframe>
+        </div>
+      </div>
+
+      <!-- Play (someone else's game) -->
+      <div id="sub-play" class="sub-panel">
+        <button id="backFromPlayBtn" class="btn btn-ghost btn-sm" type="button">← Back to browse</button>
+        <div class="play-header">
+          <div>
+            <h2 id="playTitle"></h2>
+            <p class="muted" id="playAuthor"></p>
+          </div>
+          <button id="reportGameBtn" class="btn btn-ghost btn-sm" type="button">Report</button>
+        </div>
+        <iframe id="playFrame" class="game-frame game-frame-lg" sandbox="allow-scripts allow-pointer-lock" referrerpolicy="no-referrer" title="Game"></iframe>
+      </div>
+    </section>
+
+    <!-- PROFILE TAB -->
+    <section id="tab-profile" class="tab-panel">
+      <div class="profile-card">
+        <span class="avatar-badge avatar-lg" id="profileAvatar"></span>
+        <h2 id="profileUsername"></h2>
+        <p id="profileEmail" class="muted"></p>
+        <label>Bio
+          <textarea id="profileBio" rows="3" placeholder="Tell people what you build..."></textarea>
+        </label>
+        <button id="saveProfileBtn" class="btn btn-primary" type="button">Save changes</button>
+        <p id="profileSaved" class="save-note" hidden>Saved.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<!-- Firebase (compat SDK — works with plain <script> tags, no build step) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
